@@ -1,0 +1,38 @@
+.main-heading {
+  font-size: 48px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #0d6efd, #00c6ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  animation: slideFade 1.5s ease-out forwards;
+  opacity: 0;
+}
+
+/* Slide + Fade Animation */
+@keyframes slideFade {
+  0% {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Animated Underline */
+.main-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 0%;
+  height: 4px;
+  background: #0d6efd;
+  transition: width 0.8s ease;
+}
+
+.main-heading:hover::after {
+  width: 60%;
+}
